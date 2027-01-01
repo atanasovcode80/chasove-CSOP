@@ -2502,11 +2502,6 @@ const childDay = day => {
   Object.keys(day || {}).forEach(h => {
     if (day[h] && !/консултиране на родители|документация/i.test(day[h].sub)) out[h] = day[h];
   });
-  const last = Math.max(0, ...Object.keys(out).map(Number).filter(h => h < 8));
-  for (let h = 1; h < Math.min(last, 8); h++) if (!out[h]) out[h] = {
-    sub: THERAPY,
-    tId: ''
-  };
   return out;
 };
 function App() {
